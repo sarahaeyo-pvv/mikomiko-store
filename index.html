@@ -3466,7 +3466,7 @@
   }
 
   .sticky-shell .secondary-filter-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(58px, 1.15fr) minmax(0, 0.8fr) minmax(max-content, 1.8fr);
+    grid-template-columns: minmax(28px, 0.65fr) repeat(2, minmax(36px, 0.9fr)) minmax(28px, 0.7fr) minmax(48px, 1fr) minmax(max-content, 1.8fr);
     padding: 0;
   }
 
@@ -3484,7 +3484,8 @@
     touch-action: manipulation;
   }
 
-  .sticky-shell .sort-button[data-sort-toggle="code"] {
+  .sticky-shell .sort-button[data-sort-toggle="code"],
+  .sticky-shell .sort-button[data-sort-toggle="price"] {
     white-space: nowrap;
     padding-inline: 8px;
   }
@@ -3788,6 +3789,7 @@
       <button class="chip" type="button" data-filter="TA">Top</button>
       <button class="chip" type="button" data-filter="BA">Bottom</button>
       <button class="sort-button" type="button" data-sort="random">สุ่ม</button>
+      <button class="sort-button" type="button" data-sort-toggle="price" data-sort="priceAsc" title="เรียงราคาขายจริง รวมราคา Flash sale">Price ↑</button>
       <button class="sort-button" type="button" data-sort-toggle="code" data-sort="asc" title="Pre-order ก่อน ตามด้วยวันที่ลงสินค้า แล้วรหัสสินค้า">รหัส น้อย-มาก ↑</button>
     </div>
   </nav>
@@ -3859,7 +3861,7 @@ const SHOP_LINE_URL = "https://lin.ee/7LiGqY4";
 const SHOP_SUBTITLE = "";
 const SHOP_HERO_NOTE = "เว็ปไซต์เช็คสินค้าพร้อมส่งของร้านเรา\nทำเพื่อลูกค้าให้หาสินค้าง่ายขึ้นนะคะ\nstatus: demo สถานะสินค้ายังไม่ real-time น้า";
 const TOP_PROMO_TEXT = "ลุกค้าเก่า/ใหม่ ทัก DM ทุกครั้งก่อน CF - > ค่าส่งเหมา 39 บาท ⭐️ Flash sale ฉ่ำ ๆ !!";
-const LAST_UPDATED = "01/12/2026 22:21";
+const LAST_UPDATED = "01/12/2026 22:29";
 const SETTINGS_STORAGE_KEY = "mikomiko-store-settings-v2";
 const CART_STORAGE_KEY = "mikomiko-cart-v1";
 const SHIPPING_FEE = 39;
@@ -4268,6 +4270,11 @@ document.querySelectorAll(".sort-button").forEach((button) => {
       activeSortControl = "code";
       button.dataset.sort = currentSort;
       button.textContent = currentSort === "desc" ? "รหัส มาก-น้อย ↓" : "รหัส น้อย-มาก ↑";
+    } else if (button.dataset.sortToggle === "price") {
+      currentSort = currentSort === "priceAsc" ? "priceDesc" : "priceAsc";
+      activeSortControl = "price";
+      button.dataset.sort = currentSort;
+      button.textContent = currentSort === "priceDesc" ? "Price ↓" : "Price ↑";
     } else {
       currentSort = button.dataset.sort;
       activeSortControl = currentSort === "stockDesc" ? "all" : currentSort;
@@ -4284,7 +4291,7 @@ document.querySelectorAll(".sort-button").forEach((button) => {
 
 function syncSortButtons() {
   document.querySelectorAll(".sort-button").forEach((item) => {
-    const control = item.dataset.sortToggle === "code" ? "code" : item.dataset.sort === "stockDesc" ? "all" : item.dataset.sort;
+    const control = item.dataset.sortToggle || (item.dataset.sort === "stockDesc" ? "all" : item.dataset.sort);
     item.classList.toggle("active", control === activeSortControl);
   });
 }
@@ -5138,6 +5145,15 @@ function productMatches(product) {
 }
 
 function sortProducts(items) {
+  if (currentSort === "priceAsc" || currentSort === "priceDesc") {
+    return [...items].sort((a, b) => {
+      const aPrice = cartPricing(a).unitPrice;
+      const bPrice = cartPricing(b).unitPrice;
+      if ((aPrice > 0) !== (bPrice > 0)) return aPrice > 0 ? -1 : 1;
+      const priceDiff = aPrice - bPrice;
+      return priceDiff !== 0 ? (currentSort === "priceDesc" ? -priceDiff : priceDiff) : compareProductCodes(a, b);
+    });
+  }
   if (currentSort === "random") {
     return [...items].sort(() => Math.random() - 0.5).sort((a, b) => preorderSortRank(a) - preorderSortRank(b));
   }
