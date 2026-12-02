@@ -3859,7 +3859,7 @@
       </div>
       <div class="filter-level sort-controls" role="group" aria-label="เรียงสินค้า">
       <button class="sort-button" type="button" data-sort-toggle="price" data-sort="priceAsc" title="เรียงราคาขายจริง รวมราคา Flash sale">Price ↑</button>
-      <button class="sort-button" type="button" data-sort-toggle="code" data-sort="asc" title="เรียงรหัส PTN, TN, BA, TP, TA">รหัส ↑</button>
+      <button class="sort-button" type="button" data-sort-toggle="code" data-sort="asc" title="เรียงรหัส TA, TP, BA, TN, PTN">รหัส ↑</button>
       <button class="sort-button" type="button" data-sort-toggle="last" data-sort="lastDesc" title="เรียงวันที่ลงขายหรือเติมสต๊อก ล่าสุด/เก่าสุด">Last ↓</button>
       </div>
     </div>
@@ -4503,7 +4503,7 @@ function topCodePrefixRank(code) {
 }
 
 function compareProductCodes(left, right) {
-  const prefixes = ["PTN", "TN", "BA", "TP", "TA"];
+  const prefixes = ["TA", "TP", "BA", "TN", "PTN"];
   const rank = (code) => { const index = prefixes.findIndex((prefix) => code.startsWith(prefix)); return index < 0 ? prefixes.length : index; };
   const prefixDiff = rank(left.code) - rank(right.code);
   if (prefixDiff !== 0) return prefixDiff;
