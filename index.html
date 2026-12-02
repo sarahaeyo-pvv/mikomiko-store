@@ -3492,7 +3492,9 @@
   }
 
   .sticky-shell .secondary-filter-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex !important;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
     padding: 0;
     gap: 4px;
   }
@@ -3525,8 +3527,8 @@
 
   /* Two rows: status, then category (blue) and sort (pink). */
   .sticky-shell .secondary-filter-row .filter-level {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: inline-flex;
+    flex: 0 0 auto;
     min-width: 0;
     border: 1px solid #d4d7dc;
   }
@@ -3537,11 +3539,12 @@
   }
   .sticky-shell .secondary-filter-row .chip,
   .sticky-shell .secondary-filter-row .sort-button {
-    width: 100%;
+    width: auto;
+    flex: 0 0 auto;
     min-width: 0;
     min-height: 22px;
     height: 22px;
-    padding: 0 1px;
+    padding: 0 4px;
     line-height: 1.1;
     border: 0;
     border-radius: 0;
