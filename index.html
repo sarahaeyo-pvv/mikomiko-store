@@ -3984,6 +3984,7 @@ let imageStore = { ...IMAGE_STORE };
 let bannerImage = BANNER_IMAGE;
 let currentStatusFilter = "all";
 let currentCategoryFilter = "all";
+let currentCustomCategoryFilter = "";
 let currentSearchTerm = "";
 let currentSort = "stockDesc";
 let activeSortControl = "";
@@ -4184,6 +4185,7 @@ document.getElementById("homeButton")?.addEventListener("click", goHome);
 
 function goHome() {
   currentCategoryFilter = "all";
+  currentCustomCategoryFilter = "";
   currentStatusFilter = "all";
   currentSearchTerm = "";
   resetSortControls();
@@ -4270,7 +4272,12 @@ function closeCategoryDrawer() {
 }
 
 function setCategoryFilter(filter) {
-  currentCategoryFilter = currentCategoryFilter === filter ? "all" : filter;
+  if (filter.startsWith("custom:")) {
+    const category = filter.slice("custom:".length);
+    currentCustomCategoryFilter = currentCustomCategoryFilter === category ? "" : category;
+  } else {
+    currentCategoryFilter = currentCategoryFilter === filter ? "all" : filter;
+  }
   currentPage = 1;
   syncSortButtons();
   closeCategoryDrawer();
@@ -4306,7 +4313,9 @@ function renderCategoryDrawer() {
     { label: "BOTTOM", filter: "BA" }
   ];
   els.categoryList.innerHTML = entries.map((entry) => {
-    const active = currentCategoryFilter === entry.filter;
+    const active = entry.filter.startsWith("custom:")
+      ? entry.filter === categoryFilterKey(currentCustomCategoryFilter)
+      : currentCategoryFilter === entry.filter;
     return `<button class="category-item${active ? " active" : ""}" type="button" data-category-filter="${escapeHtml(entry.filter)}"><span>${escapeHtml(entry.label)}</span></button>`;
   }).join("");
 }
@@ -5249,12 +5258,9 @@ function statusBadgeHtml(product) {
 }
 
 function categoryMatchesCurrentFilter(product) {
-  const targetCustomCategory = currentCategoryFilter.startsWith("custom:")
-    ? currentCategoryFilter.slice("custom:".length)
-    : "";
-  return currentCategoryFilter === "all"
-    || product.category === currentCategoryFilter
-    || (targetCustomCategory && productCustomCategories(product).includes(targetCustomCategory));
+  const typeMatches = currentCategoryFilter === "all" || product.category === currentCategoryFilter;
+  const customMatches = !currentCustomCategoryFilter || productCustomCategories(product).includes(currentCustomCategoryFilter);
+  return typeMatches && customMatches;
 }
 
 function productMatches(product) {
@@ -5409,7 +5415,8 @@ function render() {
     const firstItem = filtered.length ? pageStart + 1 : 0;
     const lastItem = Math.min(pageStart + pageItems.length, filtered.length);
     const searchLabel = currentSearchTerm ? ` / ค้นหา "${escapeHtml(currentSearchTerm)}"` : "";
-    els.countText.innerHTML = `แสดง <strong>${firstItem}-${lastItem}</strong> จาก ${filtered.length} รายการ${searchLabel}`;
+    const categoryLabel = currentCustomCategoryFilter ? ` / หมวด ${escapeHtml(currentCustomCategoryFilter)}` : "";
+    els.countText.innerHTML = `แสดง <strong>${firstItem}-${lastItem}</strong> จาก ${filtered.length} รายการ${categoryLabel}${searchLabel}`;
   }
   if (els.shopHeroNote) {
     const heroNote = formatHeroNoteText(shopHeroNoteText);
@@ -5547,6 +5554,7 @@ async function handleExcelFiles(event) {
     currentSort = "stockDesc";
     currentStatusFilter = "all";
     currentCategoryFilter = "all";
+    currentCustomCategoryFilter = "";
     currentSearchTerm = "";
     if (els.searchInput) els.searchInput.value = "";
     activeSortControl = "";
