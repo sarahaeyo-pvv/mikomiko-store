@@ -3493,10 +3493,11 @@
 
   .sticky-shell .secondary-filter-row {
     display: flex !important;
-    justify-content: flex-start;
+    justify-content: space-between;
     flex-wrap: nowrap;
     padding: 0;
     gap: 4px;
+    border-top: 3px double #222222;
   }
 
   .sticky-shell .chip,
@@ -3525,12 +3526,12 @@
     white-space: nowrap;
   }
 
-  /* Two rows: status, then category (blue) and sort (pink). */
+  /* Two rows with a fine double rule; category left, sorting right. */
   .sticky-shell .secondary-filter-row .filter-level {
     display: inline-flex;
     flex: 0 0 auto;
     min-width: 0;
-    border: 1px solid #d4d7dc;
+    border: 0;
   }
   .sticky-shell .primary-filter-row {
     display: grid;
@@ -3544,7 +3545,7 @@
     min-width: 0;
     min-height: 22px;
     height: 22px;
-    padding: 0 4px;
+    padding: 0 2px;
     line-height: 1.1;
     border: 0;
     border-radius: 0;
@@ -3554,10 +3555,10 @@
     box-shadow: none;
     color: #344553;
   }
-  .sticky-shell .secondary-filter-row .category-chip { background: #e5f3fc; }
-  .sticky-shell .secondary-filter-row .category-chip.active { background: #a8d6ef; color: #15374e; box-shadow: inset 0 -2px #477d9c; }
-  .sticky-shell .secondary-filter-row .sort-button { background: #fce9ef; color: #653d4b; }
-  .sticky-shell .secondary-filter-row .sort-button.active { background: #edb5c8; color: #4e2333; box-shadow: inset 0 -2px #a55d76; }
+  .sticky-shell .secondary-filter-row .category-chip,
+  .sticky-shell .secondary-filter-row .sort-button { background: #ffffff; color: #444444; }
+  .sticky-shell .secondary-filter-row .category-chip.active,
+  .sticky-shell .secondary-filter-row .sort-button.active { background: #ffffff; color: #111111; font-weight: 700; box-shadow: inset 0 -1px #111111; }
   .sticky-shell .secondary-filter-row .filter-level > button:last-child { border-right: 0; }
   .sticky-shell .filters button:focus-visible { outline: 2px solid #5c6672; outline-offset: -3px; }
 
