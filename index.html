@@ -3492,8 +3492,9 @@
   }
 
   .sticky-shell .secondary-filter-row {
-    grid-template-columns: minmax(28px, 0.65fr) repeat(2, minmax(36px, 0.9fr)) minmax(48px, 1fr) minmax(max-content, 1.8fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 0;
+    gap: 8px;
   }
 
   .sticky-shell .chip,
@@ -3521,6 +3522,39 @@
     font-size: 10px;
     white-space: nowrap;
   }
+
+  /* Two rows: status, then category (blue) and sort (pink). */
+  .sticky-shell .secondary-filter-row .filter-level {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-width: 0;
+    border: 1px solid #d4d7dc;
+  }
+  .sticky-shell .primary-filter-row {
+    display: grid;
+    grid-template-columns: 0.75fr 1fr 1.15fr 0.7fr 1.1fr 1.2fr;
+    gap: 0;
+  }
+  .sticky-shell .secondary-filter-row .chip,
+  .sticky-shell .secondary-filter-row .sort-button {
+    width: 100%;
+    min-width: 0;
+    min-height: 28px;
+    padding: 2px;
+    border: 0;
+    border-radius: 0;
+    border-right: 1px solid #d4d7dc;
+    font-size: 9px;
+    white-space: nowrap;
+    box-shadow: none;
+    color: #344553;
+  }
+  .sticky-shell .secondary-filter-row .category-chip { background: #e5f3fc; }
+  .sticky-shell .secondary-filter-row .category-chip.active { background: #a8d6ef; color: #15374e; box-shadow: inset 0 -2px #477d9c; }
+  .sticky-shell .secondary-filter-row .sort-button { background: #fce9ef; color: #653d4b; }
+  .sticky-shell .secondary-filter-row .sort-button.active { background: #edb5c8; color: #4e2333; box-shadow: inset 0 -2px #a55d76; }
+  .sticky-shell .secondary-filter-row .filter-level > button:last-child { border-right: 0; }
+  .sticky-shell .filters button:focus-visible { outline: 2px solid #5c6672; outline-offset: -3px; }
 
   /* Tags from สถานะ3 / Catagory01 / Catagory02 sit beside the stock status. */
   .status-tag-group {
@@ -3804,6 +3838,7 @@
 
   <nav class="filters" aria-label="ตัวกรองสินค้า">
     <div class="filter-row primary-filter-row">
+      <button class="chip active" type="button" data-filter="all">Main</button>
       <button class="chip" type="button" data-filter="ready">In stock</button>
       <button class="chip" type="button" data-filter="promo">Flash sale</button>
       <button class="chip" type="button" data-filter="new">New</button>
@@ -3811,11 +3846,16 @@
       <button class="chip" type="button" id="sizeGuideButton" aria-haspopup="dialog" aria-controls="sizeGuideDialog">วิธีวัด Size</button>
     </div>
     <div class="filter-row secondary-filter-row">
-      <button class="sort-button active" type="button" data-sort="stockDesc">All</button>
-      <button class="chip" type="button" data-filter="TA">Top</button>
-      <button class="chip" type="button" data-filter="BA">Bottom</button>
+      <div class="filter-level category-controls" role="group" aria-label="หมวดสินค้า">
+      <button class="chip category-chip active" type="button" data-category-filter="all">T&amp;B</button>
+      <button class="chip category-chip" type="button" data-category-filter="TA">Top</button>
+      <button class="chip category-chip" type="button" data-category-filter="BA">Bottom</button>
+      </div>
+      <div class="filter-level sort-controls" role="group" aria-label="เรียงสินค้า">
       <button class="sort-button" type="button" data-sort-toggle="price" data-sort="priceAsc" title="เรียงราคาขายจริง รวมราคา Flash sale">Price ↑</button>
-      <button class="sort-button" type="button" data-sort-toggle="code" data-sort="asc" title="Pre-order ก่อน ตามด้วยวันที่ลงสินค้า แล้วรหัสสินค้า">รหัส น้อย-มาก ↑</button>
+      <button class="sort-button" type="button" data-sort-toggle="code" data-sort="asc" title="เรียงรหัส PTN, TN, BA, TP, TA">รหัส ↑</button>
+      <button class="sort-button" type="button" data-sort-toggle="last" data-sort="lastDesc" title="เรียงวันที่ลงขายหรือเติมสต๊อก ล่าสุด/เก่าสุด">Last ↓</button>
+      </div>
     </div>
   </nav>
   </div>
@@ -3889,7 +3929,7 @@ const SHOP_LINE_URL = "https://lin.ee/7LiGqY4";
 const SHOP_SUBTITLE = "";
 const SHOP_HERO_NOTE = "เว็ปไซต์เช็คสินค้าพร้อมส่งของร้านเรา\nทำเพื่อลูกค้าให้หาสินค้าง่ายขึ้นนะคะ\nstatus: demo สถานะสินค้ายังไม่ real-time น้า";
 const TOP_PROMO_TEXT = "ลุกค้าเก่า/ใหม่ ทัก DM ทุกครั้งก่อน CF - > ค่าส่งเหมา 39 บาท ⭐️ Flash sale ฉ่ำ ๆ !!";
-const LAST_UPDATED = "02/12/2026 09:13";
+const LAST_UPDATED = "02/12/2026 16:40";
 const SETTINGS_STORAGE_KEY = "mikomiko-store-settings-v2";
 const CART_STORAGE_KEY = "mikomiko-cart-v1";
 const SHIPPING_FEE = 39;
@@ -3921,7 +3961,7 @@ let currentStatusFilter = "all";
 let currentCategoryFilter = "all";
 let currentSearchTerm = "";
 let currentSort = "stockDesc";
-let activeSortControl = "all";
+let activeSortControl = "";
 let runtimeUpdated = LAST_UPDATED;
 let shopHeroNoteText = SHOP_HERO_NOTE;
 let topPromoTextValue = TOP_PROMO_TEXT;
@@ -4122,7 +4162,7 @@ function goHome() {
   currentStatusFilter = "all";
   currentSearchTerm = "";
   currentSort = "stockDesc";
-  activeSortControl = "all";
+  activeSortControl = "";
   currentPage = 1;
   showSoldout = false;
   if (els.searchInput) els.searchInput.value = "";
@@ -4207,9 +4247,6 @@ function closeCategoryDrawer() {
 
 function setCategoryFilter(filter) {
   currentCategoryFilter = currentCategoryFilter === filter ? "all" : filter;
-  currentStatusFilter = "all";
-  currentSort = "stockDesc";
-  activeSortControl = "";
   currentPage = 1;
   syncSortButtons();
   closeCategoryDrawer();
@@ -4297,17 +4334,15 @@ document.addEventListener("keydown", (event) => {
 document.querySelectorAll(".chip[data-filter]").forEach((chip) => {
   chip.addEventListener("click", () => {
     const nextFilter = chip.dataset.filter;
-    if (nextFilter === "TA" || nextFilter === "BA") {
-      currentCategoryFilter = currentCategoryFilter === nextFilter ? "all" : nextFilter;
-    } else {
-      currentStatusFilter = currentStatusFilter === nextFilter ? "all" : nextFilter;
-    }
-    currentSort = "stockDesc";
-    activeSortControl = "";
+    currentStatusFilter = currentStatusFilter === nextFilter ? "all" : nextFilter;
     currentPage = 1;
     syncSortButtons();
     render();
   });
+});
+
+document.querySelectorAll(".category-chip[data-category-filter]").forEach((button) => {
+  button.addEventListener("click", () => setCategoryFilter(button.dataset.categoryFilter));
 });
 
 document.querySelectorAll(".sort-button").forEach((button) => {
@@ -4316,12 +4351,17 @@ document.querySelectorAll(".sort-button").forEach((button) => {
       currentSort = currentSort === "asc" ? "desc" : currentSort === "desc" ? "asc" : "asc";
       activeSortControl = "code";
       button.dataset.sort = currentSort;
-      button.textContent = currentSort === "desc" ? "รหัส มาก-น้อย ↓" : "รหัส น้อย-มาก ↑";
+      button.textContent = currentSort === "desc" ? "รหัส ↓" : "รหัส ↑";
     } else if (button.dataset.sortToggle === "price") {
       currentSort = currentSort === "priceAsc" ? "priceDesc" : "priceAsc";
       activeSortControl = "price";
       button.dataset.sort = currentSort;
       button.textContent = currentSort === "priceDesc" ? "Price ↓" : "Price ↑";
+    } else if (button.dataset.sortToggle === "last") {
+      currentSort = currentSort === "lastDesc" ? "lastAsc" : "lastDesc";
+      activeSortControl = "last";
+      button.dataset.sort = currentSort;
+      button.textContent = currentSort === "lastAsc" ? "Last ↑" : "Last ↓";
     } else {
       currentSort = button.dataset.sort;
       activeSortControl = currentSort === "stockDesc" ? "all" : currentSort;
@@ -4340,6 +4380,7 @@ function syncSortButtons() {
   document.querySelectorAll(".sort-button").forEach((item) => {
     const control = item.dataset.sortToggle || (item.dataset.sort === "stockDesc" ? "all" : item.dataset.sort);
     item.classList.toggle("active", control === activeSortControl);
+    item.setAttribute("aria-pressed", String(control === activeSortControl));
   });
 }
 
@@ -4456,6 +4497,10 @@ function topCodePrefixRank(code) {
 }
 
 function compareProductCodes(left, right) {
+  const prefixes = ["PTN", "TN", "BA", "TP", "TA"];
+  const rank = (code) => { const index = prefixes.findIndex((prefix) => code.startsWith(prefix)); return index < 0 ? prefixes.length : index; };
+  const prefixDiff = rank(left.code) - rank(right.code);
+  if (prefixDiff !== 0) return prefixDiff;
   return left.code.localeCompare(right.code, "en", { numeric: true });
 }
 
@@ -5215,16 +5260,17 @@ function sortProducts(items) {
       return compareProductCodes(a, b);
     });
   }
+  if (currentSort === "asc" || currentSort === "desc") {
+    return [...items].sort((a, b) => (currentSort === "desc" ? -1 : 1) * compareProductCodes(a, b));
+  }
   return [...items].sort((a, b) => {
-    const preorderDiff = preorderSortRank(a) - preorderSortRank(b);
-    if (preorderDiff !== 0) return preorderDiff;
     const aDate = normalizeListingDate(a.listedDate);
     const bDate = normalizeListingDate(b.listedDate);
     if (Boolean(aDate) !== Boolean(bDate)) return aDate ? -1 : 1;
     const dateDiff = aDate.localeCompare(bDate);
-    if (dateDiff !== 0) return currentSort === "desc" ? -dateDiff : dateDiff;
+    if (dateDiff !== 0) return currentSort === "lastDesc" ? -dateDiff : dateDiff;
     const result = compareProductCodes(a, b);
-    return currentSort === "desc" ? -result : result;
+    return currentSort === "lastDesc" ? -result : result;
   });
 }
 
@@ -5308,6 +5354,12 @@ function render() {
       ? filter === currentCategoryFilter
       : filter === currentStatusFilter;
     chip.classList.toggle("active", active);
+    chip.setAttribute("aria-pressed", String(active));
+  });
+  document.querySelectorAll(".category-chip[data-category-filter]").forEach((chip) => {
+    const active = chip.dataset.categoryFilter === currentCategoryFilter;
+    chip.classList.toggle("active", active);
+    chip.setAttribute("aria-pressed", String(active));
   });
   if (els.readyStat) els.readyStat.textContent = readyCount;
   if (els.preorderStat) els.preorderStat.textContent = preorderCount;
@@ -5456,7 +5508,7 @@ async function handleExcelFiles(event) {
     currentCategoryFilter = "all";
     currentSearchTerm = "";
     if (els.searchInput) els.searchInput.value = "";
-    activeSortControl = "all";
+    activeSortControl = "";
     currentPage = 1;
     syncSortButtons();
     runtimeUpdated = new Date().toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" });
