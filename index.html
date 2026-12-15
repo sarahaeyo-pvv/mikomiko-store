@@ -4008,7 +4008,7 @@ const SHOP_LINE_URL = "https://lin.ee/7LiGqY4";
 const SHOP_SUBTITLE = "";
 const SHOP_HERO_NOTE = "เว็ปไซต์เช็คสินค้าพร้อมส่งของร้านเรา\nทำเพื่อลูกค้าให้หาสินค้าง่ายขึ้นนะคะ\nstatus: demo สถานะสินค้ายังไม่ real-time น้า";
 const TOP_PROMO_TEXT = "ลุกค้าเก่า/ใหม่ ทัก DM ทุกครั้งก่อน CF - > ค่าส่งเหมา 39 บาท ⭐️ Flash sale ฉ่ำ ๆ !!";
-const LAST_UPDATED = "15/12/2026 15:45";
+const LAST_UPDATED = "15/12/2026 16:01";
 const SETTINGS_STORAGE_KEY = "mikomiko-store-settings-v2";
 const CART_STORAGE_KEY = "mikomiko-cart-v1";
 const SHIPPING_FEE = 39;
@@ -5990,6 +5990,29 @@ for(let n=0;n<22;n++){
  dot.style.cssText=`left:${x}%;width:${size}px;height:${size}px;opacity:${.44+Math.random()*.34};--wind:${Math.random()*36-18}px;--end:${Math.random()*24-12}px;animation-duration:${duration}s;animation-delay:-${phase*duration}s`;
  snow.append(dot);
 }
+// Falling Christmas sprites, rendered at twice the native pixel size.
+const ornaments=[
+ ['......k......','.....kyk.....','.....kyk.....','....kwyyk....','kkkkwyyyykkkk','kywwyyyyyyygk','.kyyyyyyyygk.','..kyyyyyygk..','...kyyyyyk...','..kyyygyygk..','..kygk.kggk..','.kgkk...kkgk.','.kk.......kk.'],
+ ['....kkkkkkkkk','....kwwwwwwwk','....kwbbwwwbk','....kkkkkkkkk','.....krhrrrdk','.....krhrwwdk','.....krrrwwdk','....krrrwrrdk','..kkrrrrrrddk','.kwwrrrrrddk.','kwwwrrrrddk..','kbwrrrddkk...','.kkkkkkk.....'],
+ ['..kkk...kkk..','..kygk.kgyk..','..kkyygyykk..','....kkgkk....','kkkkkkkkkkkkk','kppppyygppppk','krrrryygrrrrk','kkkkkkkkkkkkk','.ktttyygtttk.','.ktttyygtttk.','.kthtyygthtk.','.ktttyygtttk.','.kkkkkkkkkkk.']
+];
+const phase=.04+Math.random()*.17;
+const lanes=[0,1,2];
+ornaments.forEach((rows,i)=>{
+ const sprite=document.createElement('canvas');
+ sprite.width=sprite.height=13;
+ const ctx=sprite.getContext('2d');
+ const palette={k:['#ae601d','#69263c','#512c44','#452531'][i],o:'#ffb453',a:'#d27726',p:'#ff9091',t:'#298b69',w:'#fffdf3',y:'#ffdf50',g:'#ffa625',r:'#ee4054',h:'#ff8991',d:'#ae203d',b:'#ccdfea'};
+ rows.forEach((row,y)=>[...row].forEach((pixel,x)=>{
+  if(pixel==='.')return;
+  ctx.fillStyle=palette[pixel];
+  ctx.fillRect(x,y,1,1);
+ }));
+ const speed=18+Math.random()*5;
+ const lane=lanes.splice(Math.floor(Math.random()*lanes.length),1)[0];
+ sprite.style.cssText=`position:absolute;top:-28px;left:${4+lane*29+Math.random()*20}%;width:22px;height:22px;image-rendering:pixelated;opacity:.84;--wind:${i%2?-15:15}px;--end:0px;animation:mikoDrift ${speed}s linear -${speed*(phase+i/3)}s infinite`;
+ snow.append(sprite);
+});
 document.body.append(snow);
 const feed=document.getElementById('feedCatButton');
 if(feed)feed.replaceWith(host);
