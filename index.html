@@ -4008,7 +4008,7 @@ const SHOP_LINE_URL = "https://lin.ee/7LiGqY4";
 const SHOP_SUBTITLE = "";
 const SHOP_HERO_NOTE = "เว็ปไซต์เช็คสินค้าพร้อมส่งของร้านเรา\nทำเพื่อลูกค้าให้หาสินค้าง่ายขึ้นนะคะ\nstatus: demo สถานะสินค้ายังไม่ real-time น้า";
 const TOP_PROMO_TEXT = "ลุกค้าเก่า/ใหม่ ทัก DM ทุกครั้งก่อน CF - > ค่าส่งเหมา 39 บาท ⭐️ Flash sale ฉ่ำ ๆ !!";
-const LAST_UPDATED = "15/12/2026 17:21";
+const LAST_UPDATED = "15/12/2026 19:05";
 const SETTINGS_STORAGE_KEY = "mikomiko-store-settings-v2";
 const CART_STORAGE_KEY = "mikomiko-cart-v1";
 const SHIPPING_FEE = 39;
@@ -6123,7 +6123,7 @@ function render(){
  <img class="head" src="${pic(win?'win':'title')}" alt="${win?'YOU GOT IT':'MERRY CHRISTMAS'}">
  ${win?'':'<img class="tree" alt="" src="'+pic('tree')+'">'}
  ${win?"":`<img class="pile" src="${pic("pile")}" alt="">`}<img class="cat" alt="" src="${pic('cat0')}"><img class="cat friend" alt="" src="${pic('cat1')}">${win?`<img style="position:absolute;left:43%;bottom:4%;width:14%" alt="" src="${pic(state==='1'?'g0':'g1')}">`:''}</div>
- <div class="panel">${win?`<h2>เย้! ยินดีด้วยน้า ♡</h2><div class="ticket">${reward[0]}<strong>${reward[1]}</strong><div class="promo-period" style="font-size:13px;font-weight:500;margin-top:4px">ใช้โปรได้ตั้งแต่ 16/12/69 ถึง 32/12/69</div></div>
+ <div class="panel">${win?`<h2>เย้! ยินดีด้วยน้า ♡</h2><div class="ticket">${reward[0]}<strong>${reward[1]}</strong><div class="promo-period" style="font-size:13px;font-weight:500;margin-top:4px">ใช้โปรได้ตั้งแต่ 16/12/69 ถึง 32/12/69</div><small style="display:block;margin-top:2px;font-weight:400;font-size:12px;line-height:1.5;color:#76444a">* รหัส PTN76, TN76 ไม่เข้าร่วมโปรนะคะ</small></div>
  <div>แคปรางวัลให้แม่ค้าทาง DM ได้เลย</div>
  <button class="shop">ไปช้อปกันเลย ♡</button>`:`<h2>มีของขวัญมาให้คุณ!</h2>เลือกเปิดได้ 1 กล่องน้า ♡
  <div class="gifts">${[0,1].map(i=>'<button aria-label="เปิดกล่องที่ '+(i+1)+'"><img alt="" src="'+pic('g'+i)+'"></button>').join('')}</div>
