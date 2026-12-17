@@ -6205,7 +6205,7 @@ const cursedGift=pixelAsset(44,40,(b,p)=>{
  r(17,6,10,33,'#ffc55d');for(let j=-7;j<=7;j++){const n=7-Math.abs(j);b(22-n,21+j,2*n+1,1,k);if(n>1)b(24-n,21+j,2*n-3,1,l)}b(21,18,2,5,'white')
 });
 
-const doomChance=0.20;
+const doomChance=0.35;
 let doomWin=false;
 function celebrateGift(btn){
  if(reduced.matches)return;
@@ -6282,7 +6282,7 @@ function celebrateGift(btn){
  coupon.innerHTML=`<div class="prizeFace">
  <div class="prizeSide prizeBack"><div>mikomiko<img src="${pack.src}" alt=""></div></div>
  <div class="prizeSide prizeFront"><div class="prizeInner">
- <div class="prizeTop"><b>MIKOMIKO</b><em>LEGENDARY REWARD</em>
+ <div class="prizeTop"><b>MIKOMIKO</b>
  <img src="${pic('cat0')}" alt=""><img src="${pic('cat1')}" alt=""><img src="${pack.src}" alt=""></div>
  <div class="prizeBottom"><div>${cfg.rewards[+state-1][0]} <del>39 บาท</del></div><strong>${cfg.rewards[+state-1][1]}</strong><span>${state==='2'?'MERRY CHRISTMAS':'* PTN76, TN76 ไม่เข้าร่วมโปร'}</span></div>
  </div></div><div class="rating"></div></div>`;
@@ -6563,7 +6563,7 @@ function celebrateEmerald(btn){
  coupon.innerHTML=`<div class="prizeFace">
  <div class="prizeSide prizeBack"><div>mikomiko<img src="${pack.src}" alt=""></div></div>
  <div class="prizeSide prizeFront"><div class="prizeInner">
- <div class="prizeTop"><b>MIKOMIKO</b><em>LEGENDARY REWARD</em>
+ <div class="prizeTop"><b>MIKOMIKO</b>
  <img src="${pic('cat0')}" alt=""><img src="${pic('cat1')}" alt=""><img src="${pack.src}" alt=""></div>
  <div class="prizeBottom"><div>${cfg.rewards[+state-1][0]} <del>39 บาท</del></div><strong>${cfg.rewards[+state-1][1]}</strong><span>${secondGift?'MERRY CHRISTMAS':'* PTN76, TN76 ไม่เข้าร่วมโปร'}</span></div>
  </div></div><div class="rating"></div></div>`;
