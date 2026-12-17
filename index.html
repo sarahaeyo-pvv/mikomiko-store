@@ -4008,7 +4008,7 @@ const SHOP_LINE_URL = "https://lin.ee/7LiGqY4";
 const SHOP_SUBTITLE = "";
 const SHOP_HERO_NOTE = "เว็ปไซต์เช็คสินค้าพร้อมส่งของร้านเรา\nทำเพื่อลูกค้าให้หาสินค้าง่ายขึ้นนะคะ\nstatus: demo สถานะสินค้ายังไม่ real-time น้า";
 const TOP_PROMO_TEXT = "ลุกค้าเก่า/ใหม่ ทัก DM ทุกครั้งก่อน CF - > ค่าส่งเหมา 39 บาท ⭐️ Flash sale ฉ่ำ ๆ !!";
-const LAST_UPDATED = "17/12/2026 17:57";
+const LAST_UPDATED = "17/12/2026 18:13";
 const SETTINGS_STORAGE_KEY = "mikomiko-store-settings-v2";
 const CART_STORAGE_KEY = "mikomiko-cart-v1";
 const SHIPPING_FEE = 39;
@@ -6118,12 +6118,8 @@ h2{font-size:16px;color:#a72b42;margin:0;line-height:1.45}
 .gifts button:hover{filter:brightness(1.09)}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .skip{font-size:13px;text-decoration:underline;text-underline-offset:4px;padding:6px}
-.gifts .pick img{animation:openBox 2.8s steps(6) forwards}
-@keyframes openBox{10%,20%{transform:rotate(-9deg)}5%,15%{transform:rotate(9deg)}35%{transform:translateY(-23px)}45%{transform:none}55%,100%{clip-path:inset(52% 0 0);filter:brightness(1.6)}}
-.pick:after{content:'';position:absolute;inset:0 0 48%;background:var(--box) top/100% auto;image-rendering:pixelated;opacity:0;animation:lid .84s 1.26s steps(6)}
-@keyframes lid{from{opacity:1}to{transform:translateY(-90px) rotate(30deg)}}
-.spark{position:absolute;width:7px;height:7px;animation:burst .85s 1s steps(9) both;left:50%;top:48%}
-@keyframes burst{from{opacity:0}20%{opacity:1}to{transform:translate(var(--x),var(--y));opacity:0}}
+.tugging .cat,.tugging .panel>*{visibility:hidden}
+.tugging .panel{color:transparent}
 .win .head{width:52%;left:24%}.win .cat{width:40%;left:10%;bottom:10%;animation:pop .4s steps(5)}.win .cat.friend{left:50%}
 @keyframes pop{from{transform:scale(.4)}}
 .ticket{margin:10px auto;padding:7px;border:2px dashed #c77752;background:#ffebbf;font-size:19px;font-weight:bold}
@@ -6137,7 +6133,7 @@ a{display:block;color:#944057;text-decoration:underline;padding:4px}
 .actions{display:flex;justify-content:center;gap:7px;margin:10px 0 6px}
 .actions button{margin:0;padding:8px 4px;font-size:clamp(12px,3.55vw,15px);flex:1;min-height:42px}
 .actions .shop{flex:0 1 200px}
-.flyingCoupon{position:fixed;top:50%;left:50%;z-index:5;pointer-events:none;background:#ffedb0;color:#862038;border:4px solid #59263e;box-shadow:inset 0 0 0 4px #fff9df,0 6px #a14445,0 0 32px #ffce46;width:min(68vw,270px);padding:12px;opacity:0;animation:flyCoupon 1.4s 2.08s both}
+.flyingCoupon{position:fixed;top:50%;left:50%;z-index:5;pointer-events:none;background:#ffedb0;color:#862038;border:4px solid #59263e;box-shadow:inset 0 0 0 4px #fff9df,0 6px #a14445,0 0 32px #ffce46;width:min(68vw,270px);padding:12px;opacity:0;animation:flyCoupon 1.4s 3.68s both}
 .flyingCoupon b{display:block;font:700 14px monospace;letter-spacing:2px;border-bottom:2px dashed #c97c45;padding-bottom:6px}
 .flyingCoupon span{display:block;font-size:clamp(21px,6vw,26px);font-weight:800;padding-top:5px}
 @keyframes flyCoupon{
@@ -6164,7 +6160,64 @@ function celebrateGift(btn){
  layer.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;z-index:4';
  dlg.append(layer);
  const rect=btn.getBoundingClientRect(),screen=layer.getBoundingClientRect();
- const w=screen.width,h=screen.height,x=rect.left+rect.width/2,y=rect.top+rect.height*.48;
+
+ const w=screen.width,h=screen.height;
+ const panel=$('.panel').getBoundingClientRect();
+ const x=panel.left+panel.width/2,y=Math.min(h-62,panel.top+panel.height*.48);
+ const unit=Math.min(panel.width/320,panel.height/154);
+ const pack=btn.querySelector('img');
+ const cats=Array.from(root.querySelectorAll('.sky .cat'),img=>({img,box:img.getBoundingClientRect()}));
+ const fuse=2.86;
+ function drawTug(sec){
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  const approach=clamp(sec/.62),ease=approach*approach*(3-2*approach);
+  const time=Math.max(0,sec-.62),strain=clamp((sec-2.28)/.58);
+  const pull=-Math.sin(time*2*Math.PI/.89)*(1-strain);
+  const shake=strain*Math.sin(sec*66);
+  const bx=x+unit*(22*pull+3*shake),by=y-unit*(Math.abs(pull)*4+strain*8);
+  const gx=rect.left+rect.width/2,gy=rect.top+rect.height/2;
+  const cx=gx+(bx-gx)*ease,cy=gy+(by-gy)*ease-24*Math.sin(approach*Math.PI);
+  const width=rect.width+(72*unit-rect.width)*ease;
+  c.save();c.imageSmoothingEnabled=false;
+  c.globalAlpha=1;
+  c.translate(cx,cy);c.rotate(.13*pull+.09*shake);
+  c.drawImage(pack,-width/2,-width*.46,width,width*.91);
+  c.restore();
+  for(let j=0;j<2;j++){
+   const {img,box}=cats[j],s=j?1:-1;
+   const effort=Math.max(0,pull*s);
+   const size=box.width+(99*unit-box.width)*ease;
+   const ax=box.left+box.width/2,ay=box.top+box.height/2;
+   const tx=bx+s*(60+effort*2)*unit;
+   const px=ax+(tx-ax)*ease;
+   const py=ay+(by-6*unit-ay)*ease-Math.sin(Math.PI*approach)*24+unit*(effort*3+shake);
+   c.save();c.imageSmoothingEnabled=false;c.globalAlpha=1;c.translate(px,py);
+   // Pivot on the planted feet, keeping the shoulders close to the present.
+   c.translate(0,size*.34);
+   c.rotate(s*ease*(effort*.13-.04+strain*.09));
+   c.translate(0,-size*.34);
+   c.drawImage(img,-size/2,-size/2,size,size);
+   c.restore();
+   if(approach<1)continue;
+   c.save();c.globalAlpha=1;
+   // A single visible paw curls over each side of the box.
+   c.save();c.translate(bx,by);c.rotate(.13*pull+.09*shake);
+   c.scale(s*unit,unit);c.translate(23,8);
+   const paw=['..kkkkkk.....','.kwwwwwwkkk..','kwwwwwwwwffkk','kwwwwwwwwfffk','kwwwwwwwwfffk','kwwpwwpwwffkk','.kwwwwwwkkk..','..kkkkkk.....'];
+   const palette={k:'#271c24',w:j?'#fff4df':'#ffcf8b',p:j?'#c49e91':'#dd893f',f:j?'#39343c':'#f6ad58'};
+   paw.forEach((row,v)=>{for(let u=0;u<row.length;u++){
+    if(row[u]==='.')continue;
+    c.fillStyle=palette[row[u]];c.fillRect(u*1.86,v*1.86,2.1,2.1);
+   }});
+   c.restore();
+   if(effort>.52||strain>.45){
+    c.translate(px+s*33*unit,py-31*unit);c.scale(s*unit,unit);
+    c.fillStyle='#e45142';c.fillRect(1,-13,4,10);c.fillRect(1,0,4,4);
+    c.fillStyle='#f7ac30';c.fillRect(9,-7,6,3);
+   }
+   c.restore();
+  }
+ }
  const coupon=document.createElement('div');
  coupon.className='flyingCoupon';
  coupon.setAttribute('aria-hidden','true');
@@ -6244,14 +6297,16 @@ function celebrateGift(btn){
    c.restore();
   }
  }
+ main.classList.add("tugging");
  const start=performance.now();
- endCelebration=()=>{cancelAnimationFrame(frame);layer.remove();coupon.remove();endCelebration=()=>{}};
+ endCelebration=()=>{cancelAnimationFrame(frame);main.classList.remove("tugging");layer.remove();coupon.remove();endCelebration=()=>{}};
  function draw(now){
-  const t=(now-start)/1400-.9;
+  const elapsed=(now-start)/1000,t=(elapsed-fuse)/1.4;
   if(!dlg.open||reduced.matches||t>2.55){endCelebration();return}
   c.clearRect(0,0,w,h);
   if(t<0){
-   const charge=1+t/.9;
+   drawTug(elapsed);
+   const charge=Math.max(0,1+t/.48);
    glow(x,y,30+charge*100,charge*.72);
    for(let j=0;j<12;j++){
     const a=j*tau/12+t,r=22+(1-charge)*145;
@@ -6318,9 +6373,9 @@ function render(){
  busy=true;
  state=String(i+1);
  root.querySelectorAll('.gifts button').forEach(el=>{el.disabled=true;if(el!==btn)el.style.opacity=0});
- btn.style.setProperty('--box','url('+pic('g'+i)+')');btn.className='pick';
+
  celebrateGift(btn);
- timer=setTimeout(()=>{busy=false;render();dlg.scrollTop=0;$('.shop').focus({preventScroll:true})},reduced.matches?0:3480)
+ timer=setTimeout(()=>{busy=false;render();dlg.scrollTop=0;$('.shop').focus({preventScroll:true})},reduced.matches?0:5080)
  });
 }
 function prepareGiftView(){
