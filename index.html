@@ -3837,18 +3837,21 @@
 <style>
 .summary {align-items:center}
 .column-picker {display:flex;align-items:center;gap:3px;margin-left:auto;font-size:11px;white-space:nowrap}
-.column-picker button {display:flex;align-items:center;justify-content:center;gap:5px;width:46px;min-height:40px;border:1px solid #ddd;border-radius:9px;background:white;color:var(--ink);font:inherit;font-size:14px;font-weight:700}
+.column-picker button {display:flex;align-items:center;justify-content:center;gap:3px;width:36px;min-height:28px;padding:0;border:1px solid #ddd;border-radius:6px;background:white;color:var(--ink);font:inherit;font-size:11px;font-weight:700}
 .column-picker button[aria-pressed=true] {background:var(--holiday-red,#292929);color:white;border-color:transparent}
-.column-picker i {width:15px;height:14px;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 8px)}
-.column-picker button:last-child i {background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 5.5px)}
+.column-picker i {width:12px;height:11px;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 7px)}
+.column-picker button:last-child i {background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 4.5px)}
 .column-picker i {mask:linear-gradient(black 43%,transparent 43% 57%,black 57%)}
 html[data-columns="3"] .grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-inline:6px}
 [data-columns="3"] .grid .product-info {display:flex;flex-direction:column;align-items:stretch;padding:5px 4px;gap:4px;flex:1}
 [data-columns="3"] .grid .status-tag-group {justify-content:flex-start}
-[data-columns="3"] .grid .product-code {white-space:normal;overflow-wrap:anywhere;font-size:12px}
+[data-columns="3"] .grid .product-code {white-space:normal;overflow-wrap:anywhere;font-size:9px}
 [data-columns="3"] .grid .price-stack {margin-top:auto;gap:3px}
-[data-columns="3"] .grid .ig-detail {white-space:normal;font-size:10px;min-height:32px;text-align:center;justify-content:center}
-[data-columns="3"] .grid .add-cart-button {width:100%;min-width:0;padding:4px 1px;min-height:36px;font-size:11px}
+[data-columns="3"] .grid .ig-detail {white-space:normal;font-size:8px;min-height:30px;text-align:center;justify-content:center}
+[data-columns="3"] .grid .add-cart-button {width:100%;min-width:0;padding:4px 1px;min-height:34px;font-size:10px}
+[data-columns="3"] .grid .product-name {font-size:9px}
+[data-columns="3"] .grid .new-price {font-size:11px}
+[data-columns="3"] .grid :is(.old-price,.status,.product-tag,.promo-badge) {font-size:8px}
 </style>
 </head>
 <body>
@@ -3959,9 +3962,8 @@ html[data-columns="3"] .grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:
     <div id="countText">กำลังโหลดสินค้า</div>
     <div id="updatedText"></div>
     <div class="column-picker" role="group" aria-label="จำนวนสินค้าต่อแถว">
-      แถวละ
-      <button type="button" data-cols="2" aria-label="2 สินค้าต่อแถว" aria-pressed="true"><i aria-hidden="true"></i>2</button>
-      <button type="button" data-cols="3" aria-label="3 สินค้าต่อแถว" aria-pressed="false"><i aria-hidden="true"></i>3</button>
+      <button type="button" data-cols="2" aria-label="2 สินค้าต่อแถว" aria-pressed="true"><i aria-hidden="true"></i></button>
+      <button type="button" data-cols="3" aria-label="3 สินค้าต่อแถว" aria-pressed="false"><i aria-hidden="true"></i></button>
     </div>
   </section>
 
@@ -4029,7 +4031,7 @@ const SHOP_LINE_URL = "https://lin.ee/7LiGqY4";
 const SHOP_SUBTITLE = "";
 const SHOP_HERO_NOTE = "เว็ปไซต์เช็คสินค้าพร้อมส่งของร้านเรา\nทำเพื่อลูกค้าให้หาสินค้าง่ายขึ้นนะคะ\nstatus: demo สถานะสินค้ายังไม่ real-time น้า";
 const TOP_PROMO_TEXT = "ลุกค้าเก่า/ใหม่ ทัก DM ทุกครั้งก่อน CF - > ค่าส่งเหมา 39 บาท ⭐️ Flash sale ฉ่ำ ๆ !!";
-const LAST_UPDATED = "20/12/2026 10:26";
+const LAST_UPDATED = "20/12/2026 10:34";
 const SETTINGS_STORAGE_KEY = "mikomiko-store-settings-v2";
 const CART_STORAGE_KEY = "mikomiko-cart-v1";
 const SHIPPING_FEE = 39;
